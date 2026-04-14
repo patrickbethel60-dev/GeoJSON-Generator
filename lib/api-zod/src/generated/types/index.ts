@@ -6,4 +6,8 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./errorResponse";
+export * from "./generateGeoJSONRequest";
+export * from "./generateGeoJSONResponse";
+export * from "./generateGeoJSONResponseGeojson";
 export * from "./healthStatus";

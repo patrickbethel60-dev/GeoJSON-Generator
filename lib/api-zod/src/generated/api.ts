@@ -14,3 +14,88 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Generates a GeoJSON FeatureCollection with non-overlapping polygons within the specified bounding box
+ * @summary Generate mock GeoJSON polygons
+ */
+export const generateGeoJSONBodyMinLatMin = -90;
+export const generateGeoJSONBodyMinLatMax = 90;
+
+export const generateGeoJSONBodyMaxLatMin = -90;
+export const generateGeoJSONBodyMaxLatMax = 90;
+
+export const generateGeoJSONBodyMinLonMin = -180;
+export const generateGeoJSONBodyMinLonMax = 180;
+
+export const generateGeoJSONBodyMaxLonMin = -180;
+export const generateGeoJSONBodyMaxLonMax = 180;
+
+export const generateGeoJSONBodyPolygonCountMax = 500;
+
+export const generateGeoJSONBodyMinVerticesMin = 3;
+export const generateGeoJSONBodyMinVerticesMax = 10;
+
+export const generateGeoJSONBodyMaxVerticesMin = 3;
+export const generateGeoJSONBodyMaxVerticesMax = 10;
+
+export const generateGeoJSONBodyMinAreaHectaresMin = 0;
+
+export const generateGeoJSONBodyMaxAreaHectaresMin = 0;
+
+export const GenerateGeoJSONBody = zod.object({
+  minLat: zod
+    .number()
+    .min(generateGeoJSONBodyMinLatMin)
+    .max(generateGeoJSONBodyMinLatMax)
+    .describe("Minimum latitude of bounding box"),
+  maxLat: zod
+    .number()
+    .min(generateGeoJSONBodyMaxLatMin)
+    .max(generateGeoJSONBodyMaxLatMax)
+    .describe("Maximum latitude of bounding box"),
+  minLon: zod
+    .number()
+    .min(generateGeoJSONBodyMinLonMin)
+    .max(generateGeoJSONBodyMinLonMax)
+    .describe("Minimum longitude of bounding box"),
+  maxLon: zod
+    .number()
+    .min(generateGeoJSONBodyMaxLonMin)
+    .max(generateGeoJSONBodyMaxLonMax)
+    .describe("Maximum longitude of bounding box"),
+  polygonCount: zod
+    .number()
+    .min(1)
+    .max(generateGeoJSONBodyPolygonCountMax)
+    .describe("Total number of polygons to generate"),
+  minVertices: zod
+    .number()
+    .min(generateGeoJSONBodyMinVerticesMin)
+    .max(generateGeoJSONBodyMinVerticesMax)
+    .describe("Minimum number of vertices per polygon (at least 3)"),
+  maxVertices: zod
+    .number()
+    .min(generateGeoJSONBodyMaxVerticesMin)
+    .max(generateGeoJSONBodyMaxVerticesMax)
+    .describe("Maximum number of vertices per polygon (no more than 10)"),
+  minAreaHectares: zod
+    .number()
+    .min(generateGeoJSONBodyMinAreaHectaresMin)
+    .describe("Minimum polygon area in hectares"),
+  maxAreaHectares: zod
+    .number()
+    .min(generateGeoJSONBodyMaxAreaHectaresMin)
+    .describe("Maximum polygon area in hectares"),
+});
+
+export const GenerateGeoJSONResponse = zod.object({
+  geojson: zod
+    .object({})
+    .passthrough()
+    .describe("The generated GeoJSON FeatureCollection"),
+  generatedCount: zod
+    .number()
+    .describe("Number of polygons actually generated"),
+  requestedCount: zod.number().describe("Number of polygons requested"),
+});

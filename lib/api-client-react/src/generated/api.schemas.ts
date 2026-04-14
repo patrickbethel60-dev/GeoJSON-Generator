@@ -8,3 +8,76 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface GenerateGeoJSONRequest {
+  /**
+   * Minimum latitude of bounding box
+   * @minimum -90
+   * @maximum 90
+   */
+  minLat: number;
+  /**
+   * Maximum latitude of bounding box
+   * @minimum -90
+   * @maximum 90
+   */
+  maxLat: number;
+  /**
+   * Minimum longitude of bounding box
+   * @minimum -180
+   * @maximum 180
+   */
+  minLon: number;
+  /**
+   * Maximum longitude of bounding box
+   * @minimum -180
+   * @maximum 180
+   */
+  maxLon: number;
+  /**
+   * Total number of polygons to generate
+   * @minimum 1
+   * @maximum 500
+   */
+  polygonCount: number;
+  /**
+   * Minimum number of vertices per polygon (at least 3)
+   * @minimum 3
+   * @maximum 10
+   */
+  minVertices: number;
+  /**
+   * Maximum number of vertices per polygon (no more than 10)
+   * @minimum 3
+   * @maximum 10
+   */
+  maxVertices: number;
+  /**
+   * Minimum polygon area in hectares
+   * @minimum 0
+   */
+  minAreaHectares: number;
+  /**
+   * Maximum polygon area in hectares
+   * @minimum 0
+   */
+  maxAreaHectares: number;
+}
+
+/**
+ * The generated GeoJSON FeatureCollection
+ */
+export type GenerateGeoJSONResponseGeojson = { [key: string]: unknown };
+
+export interface GenerateGeoJSONResponse {
+  /** The generated GeoJSON FeatureCollection */
+  geojson: GenerateGeoJSONResponseGeojson;
+  /** Number of polygons actually generated */
+  generatedCount: number;
+  /** Number of polygons requested */
+  requestedCount: number;
+}
+
+export interface ErrorResponse {
+  error: string;
+}

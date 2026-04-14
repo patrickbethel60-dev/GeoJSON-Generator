@@ -1,3 +1,30 @@
+# GeoJSON Generator
+
+## Overview
+
+A web app for generating mock GeoJSON datasets containing non-overlapping polygons within a user-defined bounding box. Users configure spatial parameters via a form and download the resulting `.geojson` file.
+
+## Features
+
+- Configurable bounding box (min/max lat/lon)
+- Configurable polygon count (1–500)
+- Configurable vertices per polygon (3–10)
+- Configurable area per polygon in hectares
+- All generated polygons are:
+  - Non-self-intersecting (convex hull approach)
+  - Non-overlapping with each other
+  - Non-contained within each other
+  - Properly closed (first coordinate == last coordinate)
+  - CCW winding order (GeoJSON exterior ring spec)
+  - Max 6 decimal places on all coordinates
+
+## Architecture
+
+- **Frontend**: React + Vite (`artifacts/geojson-generator/`) served at `/`
+- **Backend**: Express API server (`artifacts/api-server/`) served at `/api`
+- **Generator logic**: `artifacts/api-server/src/lib/geojson-generator.ts`
+- **API route**: `artifacts/api-server/src/routes/geojson.ts` — POST `/api/geojson/generate`
+
 # Workspace
 
 ## Overview
